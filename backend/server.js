@@ -4,7 +4,7 @@
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
-const snoowrap = require('snoowrap');   // ← Added for Reddit
+// const snoowrap = require('snoowrap');   // ← Added for Reddit
 require('dotenv').config();
 
 const app = express();
@@ -150,31 +150,7 @@ app.get('/api/twitter/search', async (req, res) => {
 
 app.get('/api/reddit/trending', async (req, res) => {
   try {
-    const reddit = new snoowrap({
-      userAgent: 'Xnews',
-      clientId: process.env.REDDIT_CLIENT_ID,
-      clientSecret: process.env.REDDIT_CLIENT_SECRET,
-      refreshToken: process.env.REDDIT_REFRESH_TOKEN
     });
-
-    const trending = await reddit.getSubreddit('news').getHot({ limit: 20 });
-   
-    const news = trending.map(post => ({
-      id: post.id,
-      title: post.title,
-      url: post.url,
-      score: post.score,
-      created: post.created_utc,
-      source: 'Reddit'
-    }));
-
-    res.json({ news });
-  } catch (error) {
-    console.error('Reddit API error:', error.message);
-    res.status(500).json({ error: error.message });
-  }
-});
-
 // ============================================
 // NEWSAPI ENDPOINTS (Proxy)
 // ============================================
