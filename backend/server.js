@@ -148,9 +148,9 @@ app.get('/api/twitter/search', async (req, res) => {
 // REDDIT ENDPOINT (NEW)
 // ============================================
 
-app.get('/api/reddit/trending', async (req, res) => {
-  try {
-    });
+// app.get('/api/reddit/trending', async (req, res) => {
+//   try {
+//     });
 // ============================================
 // NEWSAPI ENDPOINTS (Proxy)
 // ============================================
